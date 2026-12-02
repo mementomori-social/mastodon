@@ -8,7 +8,6 @@ import type { Placement } from '@floating-ui/react-dom';
 import {
   BellIcon,
   ChatCircleDotsIcon,
-  HouseIcon,
   MagnifyingGlassIcon,
 } from '@phosphor-icons/react';
 
@@ -17,6 +16,7 @@ import { Menu, MenuList, MenuTrigger } from '@/mastodon/components/menu';
 import { Search } from '@/mastodon/components/search';
 import { useAccount } from '@/mastodon/hooks/useAccount';
 import { useIdentity } from '@/mastodon/identity_context';
+import { notificationsInMenu, profileAtBottom } from '@/mastodon/initial_state';
 import {
   closeInlineSearch,
   openInlineSearch,
@@ -28,7 +28,8 @@ import {
 
 import { handleSearchLinkClick } from '.';
 import { AccountMenuItems } from './account_menu_items';
-import { useNotificationsCount } from './hooks';
+import { useHomeLink } from './home_link';
+import { useHasSearchLink, useNotificationsCount } from './hooks';
 import classes from './mini_nav.module.scss';
 import type { MiniNavigationLinkProps } from './navigation_link';
 import { MiniNavigationLink } from './navigation_link';
@@ -36,7 +37,10 @@ import { MiniNavigationLink } from './navigation_link';
 /**
  * The small link bar at the top of the main navigation
  */
-export const MiniNav: React.FC = () => {
+export const MiniNav: React.FC<{ multiColumn?: boolean }> = ({
+  multiColumn,
+}) => {
+  const hasSearchLink = useHasSearchLink(multiColumn);
   const dispatch = useAppDispatch();
   const shouldHandleFocusRef = useRef(false);
   const searchFieldRef = useRef<HTMLInputElement>(null);
@@ -90,25 +94,34 @@ export const MiniNav: React.FC = () => {
           <li>
             <MiniHomeLink />
           </li>
-          <li>
-            <MiniNavigationLink
-              as='button'
-              icon={MagnifyingGlassIcon}
-              onClick={openSearch}
-              ref={searchButtonRef}
-            >
-              <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
-            </MiniNavigationLink>
-          </li>
+          {hasSearchLink && (
+            <li>
+              <MiniNavigationLink
+                as='button'
+                icon={MagnifyingGlassIcon}
+                onClick={openSearch}
+                ref={searchButtonRef}
+              >
+                <FormattedMessage
+                  id='tabs_bar.search'
+                  defaultMessage='Search'
+                />
+              </MiniNavigationLink>
+            </li>
+          )}
           <li>
             <MiniMessagesLink />
           </li>
           <li>
-            <MiniNotificationsLink />
+            <MiniNotificationsLink
+              badgeCount={notificationsInMenu ? 0 : undefined}
+            />
           </li>
-          <li>
-            <MiniAccountLink />
-          </li>
+          {!profileAtBottom && (
+            <li>
+              <MiniAccountLink />
+            </li>
+          )}
         </ul>
       )}
     </div>
@@ -117,15 +130,20 @@ export const MiniNav: React.FC = () => {
 
 export const MiniHomeLink: React.FC<
   Pick<MiniNavigationLinkProps, 'tooltipPlacement'>
-> = ({ tooltipPlacement }) => (
-  <MiniNavigationLink
-    to='/home'
-    icon={HouseIcon}
-    tooltipPlacement={tooltipPlacement}
-  >
-    <FormattedMessage id='tabs_bar.home' defaultMessage='Home' />
-  </MiniNavigationLink>
-);
+> = ({ tooltipPlacement }) => {
+  const { iconComponent, label, onClick } = useHomeLink();
+
+  return (
+    <MiniNavigationLink
+      to='/home'
+      icon={iconComponent}
+      onClick={onClick}
+      tooltipPlacement={tooltipPlacement}
+    >
+      {label}
+    </MiniNavigationLink>
+  );
+};
 
 export const MiniMessagesLink: React.FC<
   Pick<MiniNavigationLinkProps, 'tooltipPlacement'>
@@ -144,14 +162,14 @@ export const MiniMessagesLink: React.FC<
 );
 
 export const MiniNotificationsLink: React.FC<
-  Pick<MiniNavigationLinkProps, 'tooltipPlacement' | 'badgeType'>
-> = (props) => {
+  Pick<MiniNavigationLinkProps, 'tooltipPlacement' | 'badgeType' | 'badgeCount'>
+> = ({ badgeCount, ...props }) => {
   const notificationsCount = useNotificationsCount();
   return (
     <MiniNavigationLink
       to='/notifications'
       icon={BellIcon}
-      badgeCount={notificationsCount}
+      badgeCount={badgeCount ?? notificationsCount}
       {...props}
     >
       <FormattedMessage

@@ -87,11 +87,19 @@
 
     .fields-group
       = ff.input :'web.auto_play', wrapper: :with_label, recommended: true, label: I18n.t('simple_form.labels.defaults.setting_auto_play_gif')
+      = ff.input :'web.auto_play_video', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_auto_play_video')
       = ff.input :'web.reduce_motion', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_reduce_motion')
       = ff.input :'web.disable_swiping', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_disable_swiping')
       = ff.input :'web.disable_hover_cards', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_disable_hover_cards')
       = ff.input :'web.use_system_font', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_system_font_ui')
       = ff.input :'web.use_system_scrollbars', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_system_scrollbars_ui')
+      = ff.input :'web.show_follow_badges', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_show_follow_badges'), label: I18n.t('simple_form.labels.defaults.setting_show_follow_badges')
+      = ff.input :'web.direct_hashtag_links', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_direct_hashtag_links'), label: I18n.t('simple_form.labels.defaults.setting_direct_hashtag_links')
+      = ff.input :'web.notifications_in_menu', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_notifications_in_menu'), label: I18n.t('simple_form.labels.defaults.setting_notifications_in_menu')
+      = ff.input :'web.new_post_at_bottom', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_new_post_at_bottom'), label: I18n.t('simple_form.labels.defaults.setting_new_post_at_bottom')
+      = ff.input :'web.profile_at_bottom', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_profile_at_bottom'), label: I18n.t('simple_form.labels.defaults.setting_profile_at_bottom')
+      = ff.input :'web.all_options_in_menu', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_all_options_in_menu'), label: I18n.t('simple_form.labels.defaults.setting_all_options_in_menu')
+      = ff.input :'web.hide_sidebar_search', wrapper: :with_label, hint: I18n.t('simple_form.hints.defaults.setting_hide_sidebar_search'), label: I18n.t('simple_form.labels.defaults.setting_hide_sidebar_search')
 
     %h2= t 'appearance.boosting_preferences'
 

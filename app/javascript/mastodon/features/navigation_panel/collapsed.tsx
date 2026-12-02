@@ -28,7 +28,11 @@ import {
 } from '@/mastodon/components/menu';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { useIdentity } from '@/mastodon/identity_context';
-import { trendsEnabled } from '@/mastodon/initial_state';
+import {
+  newPostAtBottom,
+  profileAtBottom,
+  trendsEnabled,
+} from '@/mastodon/initial_state';
 import { openNewComposer } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch } from '@/mastodon/store';
 
@@ -40,6 +44,7 @@ import {
   useCustomFeeds,
   useFollowedHashtags,
   useFollowRequestsCount,
+  useHasSearchLink,
   usePublicFeedsLink,
 } from './hooks';
 import {
@@ -89,7 +94,28 @@ export const CollapsedNavigationPanel: React.FC<{
     }
   }, [shouldFocusToggleButtonRef]);
 
+  const hasSearchLink = useHasSearchLink(multiColumn);
   const tooltipPlacement = 'right';
+
+  const newPostButton = (
+    <IconButton
+      icon={PenNibIcon}
+      onClick={openComposer}
+      variant='solid'
+      color='accent'
+      size='md'
+      tooltipPlacement={tooltipPlacement}
+    >
+      <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
+    </IconButton>
+  );
+
+  const accountLink = (
+    <MiniAccountLink
+      tooltipPlacement={tooltipPlacement}
+      menuPlacement='right-start'
+    />
+  );
 
   return (
     <nav
@@ -114,47 +140,39 @@ export const CollapsedNavigationPanel: React.FC<{
         <li>
           <MiniHomeLink tooltipPlacement={tooltipPlacement} />
         </li>
-        <li>
-          <MiniNavigationLink
-            to={{
-              pathname: '/search',
-              state: { focusTarget: FOCUS_TARGET.SEARCH },
-            }}
-            onClick={handleSearchLinkClick}
-            icon={MagnifyingGlassIcon}
-            tooltipPlacement={tooltipPlacement}
-          >
-            <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
-          </MiniNavigationLink>
-        </li>
+        {hasSearchLink && (
+          <li>
+            <MiniNavigationLink
+              to={{
+                pathname: '/search',
+                state: { focusTarget: FOCUS_TARGET.SEARCH },
+              }}
+              onClick={handleSearchLinkClick}
+              icon={MagnifyingGlassIcon}
+              tooltipPlacement={tooltipPlacement}
+            >
+              <FormattedMessage id='tabs_bar.search' defaultMessage='Search' />
+            </MiniNavigationLink>
+          </li>
+        )}
         <li>
           <MiniMessagesLink tooltipPlacement={tooltipPlacement} />
         </li>
-        <li>
+        <li
+          className={profileAtBottom ? classes.itemWithBottomBorder : undefined}
+        >
           <MiniNotificationsLink
             tooltipPlacement={tooltipPlacement}
             badgeType='dot'
           />
         </li>
-        <li className={classes.itemWithBottomBorder}>
-          <MiniAccountLink
-            tooltipPlacement={tooltipPlacement}
-            menuPlacement='right-start'
-          />
-        </li>
+        {!profileAtBottom && (
+          <li className={classes.itemWithBottomBorder}>{accountLink}</li>
+        )}
 
-        <li className={classes.itemWithBottomBorder}>
-          <IconButton
-            icon={PenNibIcon}
-            onClick={openComposer}
-            variant='solid'
-            color='accent'
-            size='md'
-            tooltipPlacement={tooltipPlacement}
-          >
-            <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
-          </IconButton>
-        </li>
+        {!newPostAtBottom && (
+          <li className={classes.itemWithBottomBorder}>{newPostButton}</li>
+        )}
 
         {trendsEnabled && (
           <li>
@@ -280,6 +298,12 @@ export const CollapsedNavigationPanel: React.FC<{
           </li>
         )}
       </ul>
+      {(newPostAtBottom || profileAtBottom) && (
+        <div className={classes.bottomBar}>
+          {newPostAtBottom && newPostButton}
+          {profileAtBottom && accountLink}
+        </div>
+      )}
     </nav>
   );
 };
