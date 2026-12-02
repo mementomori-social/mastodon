@@ -11,7 +11,6 @@ import {
   GavelIcon,
   ShieldStarIcon,
   CompassIcon,
-  MagnifyingGlassIcon,
   UserPlusIcon,
 } from '@phosphor-icons/react';
 
