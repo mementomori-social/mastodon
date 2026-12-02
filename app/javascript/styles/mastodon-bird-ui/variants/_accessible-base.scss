@@ -328,13 +328,6 @@
           bottom / 100% 20px no-repeat scroll;
       scrollbar-width: auto;
     }
-
-    .media-gallery__alt__popover p {
-      color: var(--color-fg);
-      font-size: var(--font-size);
-      line-height: 1.2;
-      white-space: pre-line;
-    }
   }
 
   @media (width <= 700px) {
