@@ -16,9 +16,9 @@
 
 ._comp_column_header__layout {
   align-items: center;
-  grid-template-columns: auto minmax(0, 1fr) auto;
   border-top: 0;
   column-gap: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   min-height: unset;
   padding: 9px 13px;
   text-align: start;
