@@ -14,7 +14,14 @@ import {
 import { Button, IconButton } from '@/mastodon/components/button';
 import { IconLogo } from '@/mastodon/components/logo';
 import { useIdentity } from '@/mastodon/identity_context';
-import { customAppIcon, domain, title } from '@/mastodon/initial_state';
+import {
+  allOptionsInMenu,
+  customAppIcon,
+  domain,
+  newPostAtBottom,
+  profileAtBottom,
+  title,
+} from '@/mastodon/initial_state';
 import { openNewComposer } from '@/mastodon/reducers/slices/composer';
 import { closeMobileMenu } from '@/mastodon/reducers/slices/navigation';
 import { useAppDispatch } from '@/mastodon/store';
@@ -22,7 +29,7 @@ import { useAppDispatch } from '@/mastodon/store';
 import { getNavigationSkipLinkId } from '../ui/components/skip_links';
 
 import classes from './header.module.scss';
-import { MiniNav } from './mini_nav';
+import { MiniAccountLink, MiniNav } from './mini_nav';
 
 export const NavigationHeader: React.FC<{
   siteName?: string;
@@ -40,12 +47,6 @@ export const NavigationHeader: React.FC<{
   shouldFocusToggleButtonRef,
 }) => {
   const { signedIn } = useIdentity();
-  const dispatch = useAppDispatch();
-
-  const openComposer = useCallback(() => {
-    dispatch(closeMobileMenu());
-    dispatch(openNewComposer({ type: 'post' }));
-  }, [dispatch]);
 
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -59,6 +60,14 @@ export const NavigationHeader: React.FC<{
     <header className={classes.root} data-stuck={isStuck}>
       <div className={classes.logoLockupWrapper}>
         <LogoLockup siteName={siteName} />
+        {signedIn &&
+          mode === 'static' &&
+          allOptionsInMenu &&
+          !profileAtBottom && (
+            <div className={classes.account}>
+              <MiniAccountLink menuPlacement='bottom-end' />
+            </div>
+          )}
         {signedIn && mode === 'static' && (
           <IconButton
             icon={multiColumn ? CaretLineLeftIcon : CaretLineRightIcon}
@@ -78,21 +87,34 @@ export const NavigationHeader: React.FC<{
 
       {signedIn && mode === 'static' && (
         <>
-          <MiniNav />
+          {!allOptionsInMenu && <MiniNav multiColumn={multiColumn} />}
 
-          <Button
-            leadingIcon={PenNibIcon}
-            onClick={openComposer}
-            variant='solid'
-            color='accent'
-            size='md'
-            className={classes.newPostButton}
-          >
-            <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
-          </Button>
+          {!newPostAtBottom && <NewPostButton />}
         </>
       )}
     </header>
+  );
+};
+
+export const NewPostButton: React.FC = () => {
+  const dispatch = useAppDispatch();
+
+  const openComposer = useCallback(() => {
+    dispatch(closeMobileMenu());
+    dispatch(openNewComposer({ type: 'post' }));
+  }, [dispatch]);
+
+  return (
+    <Button
+      leadingIcon={PenNibIcon}
+      onClick={openComposer}
+      variant='solid'
+      color='accent'
+      size='md'
+      className={classes.newPostButton}
+    >
+      <FormattedMessage id='tabs_bar.publish' defaultMessage='New Post' />
+    </Button>
   );
 };
 

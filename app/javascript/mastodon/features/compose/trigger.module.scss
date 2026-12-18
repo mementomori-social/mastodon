@@ -5,7 +5,7 @@
   position: fixed;
   z-index: 199;
   inset: 0;
-  background-color: var(--color-bg-overlay);
+  background-color: rgb(0 0 0 / 50%);
   opacity: 1;
   transition: opacity 200ms ease-in-out;
 
@@ -38,12 +38,12 @@
   &[data-fullscreen='false'] {
     max-width: 500px;
     inset-inline-end: 50%;
-    inset-block-end: 50%;
-    transform: translate(50%, 50%);
+    inset-block-start: var(--space-10);
+    transform: translateX(50%);
 
     .composeForm {
       min-height: 270px;
-      max-height: calc(100vh - (var(--space-4) * 2));
+      max-height: calc(100vh - var(--space-10) - var(--space-4));
     }
   }
 

@@ -38,5 +38,14 @@
       = opengraph 'twitter:player:width', MediaPlayerHelper::PLAYER_WIDTH
       = opengraph 'twitter:player:height', MediaPlayerHelper::PLAYER_HEIGHT
   = opengraph 'twitter:card', media_player_card_type(status)
+- elsif (card = status.preview_card)&.image.present? && (!status.sensitive? || Setting.preview_sensitive_media)
+  = opengraph 'og:image', full_asset_url(card.image.url)
+  = opengraph 'og:image:type', card.image_content_type
+  - if card.width.positive? && card.height.positive?
+    = opengraph 'og:image:width', card.width
+    = opengraph 'og:image:height', card.height
+  - if card.image_description.present?
+    = opengraph 'og:image:alt', card.image_description
+  = opengraph 'twitter:card', 'summary_large_image'
 - else
   = opengraph 'twitter:card', 'summary'

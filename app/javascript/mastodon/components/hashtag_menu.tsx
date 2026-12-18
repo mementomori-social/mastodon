@@ -102,8 +102,6 @@ const HashtagMenuInner: React.FC<{ tagId: string; accountId?: string }> = ({
         )}
       </MenuItem>
 
-      <MenuItemDivider />
-
       <MenuItemLink as='a' href='/filters' destructive>
         <FormattedMessage
           id='hashtag.mute'

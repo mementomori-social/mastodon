@@ -7,6 +7,36 @@
   border: 1px solid var(--color-border-primary);
   border-radius: var(--radius-3);
   transition: background-color 200ms;
+
+  > :nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &:has(.accountLink:hover) {
+    background-color: var(--color-bg-highlight);
+  }
+
+  &:has(.accountLink:focus-visible) {
+    outline: var(--outline-focus-default);
+    background-color: var(--color-bg-highlight);
+  }
+}
+
+.accountLink {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  // Disable default hover & focus styles
+  &:hover {
+    text-decoration: none !important;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .profileMenuItem {
